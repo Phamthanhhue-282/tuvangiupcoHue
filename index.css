@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/plus-jakarta-sans/800.css";
+
+/* Bộ nhận diện APAG: chàm đậm + đỏ hồng, phông Plus Jakarta Sans */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-950: #13113a;
+  --color-brand-900: #1e1b4b;
+  --color-brand-800: #312e81;
+  --color-brand-700: #3730a3;
+  --color-brand-600: #4338ca;
+  --color-brand-500: #6366f1;
+  --color-brand-200: #c7d2fe;
+  --color-brand-100: #e0e7ff;
+  --color-brand-50: #eef2ff;
+  --color-accent-700: #be123c;
+  --color-accent-600: #e11d48;
+  --color-accent-500: #f43f5e;
+  --color-accent-100: #ffe4e6;
+  --color-accent-50: #fff1f2;
+  --color-ink: #0f172a;
+  --color-body: #334155;
+  --color-muted: #64748b;
+  --color-surface: #f8fafc;
+  --radius-card: 16px;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-surface text-body font-sans antialiased;
+    font-size: 16px;
+  }
+  h1, h2, h3, h4 { @apply text-ink; }
+}
+
+.bg-brand-gradient { background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%); }
+.bg-accent-gradient { background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%); }
+.hero-pattern {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='64' viewBox='0 0 56 64'%3E%3Cpath d='M28 2 54 17v30L28 62 2 47V17z' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.5'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%);
+}
+.shadow-soft { box-shadow: 0 10px 15px -3px rgba(15, 23, 42, .06), 0 4px 6px -2px rgba(15, 23, 42, .03); }
+
+:focus-visible { outline: 3px solid #6366f1; outline-offset: 2px; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  .print-break { break-before: page; }
+  .print-avoid { break-inside: avoid; }
+  @page { size: A4; margin: 14mm; }
+}

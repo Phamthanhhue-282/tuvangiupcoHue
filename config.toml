@@ -1,0 +1,31 @@
+# Cấu hình cho Supabase CLI (chỉ dùng khi chạy thử trên máy hoặc triển khai bằng dòng lệnh).
+project_id = "nhip-lop"
+
+[api]
+port = 54321
+schemas = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/reset-password"]
+# Chỉ một tài khoản giảng viên: tắt tự đăng ký (KHÔNG tắt nhà cung cấp Email, vì sẽ không đăng nhập được)
+enable_signup = false
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[storage]
+file_size_limit = "10MiB"
+
+# Hai hàm công khai không yêu cầu JWT người dùng
+[functions.get-public-survey]
+verify_jwt = false
+
+[functions.submit-response]
+verify_jwt = false
